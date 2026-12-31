@@ -76,7 +76,7 @@ function TreatmentCard({
           }`}
         />
         <div className="flex items-center justify-between gap-3">
-          <span className="font-display text-3xl leading-none text-brand/70">
+          <span className="font-display text-3xl leading-none text-brand opacity-70">
             {pad(number)}
           </span>
         </div>
@@ -136,8 +136,16 @@ export default function TreatmentsCatalog() {
   const shown = group.items
     .map((treatment, i) => ({ treatment, number: i + 1 }))
     .filter(({ treatment }) => matches(treatment));
-  const other = TREATMENT_GROUPS.find(({ id }) => id !== groupId)!;
-  const otherMatches = search ? other.items.filter(matches).length : 0;
+  // While searching, the other tabs that also have matches.
+  const others = search
+    ? TREATMENT_GROUPS.filter(({ id }) => id !== groupId)
+        .map(({ id, label, items }) => ({
+          id,
+          label,
+          count: items.filter(matches).length,
+        }))
+        .filter(({ count }) => count > 0)
+    : [];
 
   return (
     <section
@@ -201,7 +209,7 @@ export default function TreatmentsCatalog() {
                     setOpen(null);
                     relayout();
                   }}
-                  className={`flex flex-1 items-center justify-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold whitespace-nowrap transition-[background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-none sm:px-7 ${
+                  className={`flex flex-1 items-center justify-center gap-2.5 rounded-full px-2 py-3 text-[13px] font-semibold whitespace-nowrap transition-[background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-none sm:px-6 sm:text-sm ${
                     selected
                       ? "bg-brand-deep text-white shadow-[0_10px_24px_-8px_rgba(11,95,89,0.6)]"
                       : "text-foreground hover:text-brand-deep"
@@ -209,7 +217,7 @@ export default function TreatmentsCatalog() {
                 >
                   {label}
                   <span
-                    className={`flex size-6 items-center justify-center rounded-full text-xs font-medium transition-colors duration-500 ${
+                    className={`hidden size-6 items-center justify-center rounded-full text-xs font-medium transition-colors duration-500 sm:flex ${
                       selected
                         ? "bg-white/20 text-white"
                         : "bg-foreground/[0.08] text-ink-muted"
@@ -286,20 +294,21 @@ export default function TreatmentsCatalog() {
               No {group.label.toLowerCase()} treatments match “{query.trim()}”.
             </div>
           )}
-          {otherMatches > 0 && (
+          {others.map(({ id, label, count }) => (
             <button
+              key={id}
               type="button"
               onClick={() => {
-                setGroupId(other.id);
+                setGroupId(id);
                 setOpen(null);
                 relayout();
               }}
-              className="mt-5 text-sm font-medium text-brand-deep underline-offset-4 hover:underline"
+              className="mt-5 mr-6 text-sm font-medium text-brand-deep underline-offset-4 hover:underline"
             >
-              {otherMatches} {other.label.toLowerCase()} treatment
-              {otherMatches > 1 ? "s" : ""} also match “{query.trim()}” →
+              {count} {label.toLowerCase()} treatment
+              {count > 1 ? "s also match" : " also matches"} “{query.trim()}” →
             </button>
-          )}
+          ))}
         </div>
 
         {/* Hair Studio: a wide banner under the treatments. */}

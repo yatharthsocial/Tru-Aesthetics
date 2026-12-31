@@ -3,13 +3,15 @@ import type { SocialLink } from "@/components/SocialLinks";
 // Doctor and team details, as supplied by Trú Aesthetics.
 // `story` holds the longer write-up for each doctor's profile page (/doctors/[slug]), one
 // paragraph per entry. Add the clinic's text there; the section is hidden while it is empty.
+export type Position = { title: string; place: string; period?: string };
+
 export const DOCTOR = {
   slug: "dr-kirash-parthipady",
   name: "Dr. Kirash Parthipady",
   title: "Facial Plastic and Cosmetic Surgeon",
   qualifications: "MDS (OMFS) · AFCS · Maxillofacial Surgeon",
   intro:
-    "Dr. Kirash brings vast experience to our team, including a fellowship in Advanced Cosmetic Surgery from Mumbai and his status as a resident member of the American Association of Cosmetic Surgery (AACS). He specializes in cosmetic facial procedures, such as facelifts, rhinoplasty, and facial rejuvenation, and is committed to providing his patients with natural-looking results that enhance their unique features.",
+    "Dr. Kirash, the founder of Trú Aesthetics, brings vast experience to our team, including a fellowship in Advanced Cosmetic Surgery from Mumbai and his status as a resident member of the American Association of Cosmetic Surgery (AACS). He specializes in cosmetic facial procedures, such as facelifts, rhinoplasty, and facial rejuvenation, and is committed to providing his patients with natural-looking results that enhance their unique features.",
   badge: { value: "AACS", label: "Resident Member" },
   credentials: [
     { value: "Fellowship", label: "Advanced Cosmetic Surgery, Mumbai" },
@@ -21,6 +23,33 @@ export const DOCTOR = {
     "Resident Member of the American Association of Cosmetic Surgery (AACS)",
     "Facial Plastic and Cosmetic Surgeon",
   ],
+  positions: [
+    {
+      title: "Founder",
+      place:
+        "Trú Aesthetics, Cosmetic Surgery and Hair Transplant Centre, Mangalore",
+    },
+    {
+      title: "Director and CEO",
+      place: "Janapriya Multispeciality Hospital, Mangalore",
+    },
+    {
+      // The clinic's PDF says "Former president ... 2023 till date"; the dates mean it is current.
+      title: "President",
+      place: "KPCC Doctors Cell, Mangalore",
+      period: "2023 to date",
+    },
+    {
+      title: "Former Vice President",
+      place: "KPCC Doctors Cell, Hassan District",
+      period: "2020 to 2022",
+    },
+    {
+      title: "Former Karnataka State Coordinator",
+      place: "All India Medical Cell, Indian Youth Congress",
+      period: "2018 to 2020",
+    },
+  ] as Position[],
   story: [] as string[],
   social: [
     { network: "facebook", url: "https://www.facebook.com/kirash.parthipady/" },
@@ -89,10 +118,11 @@ export const DOCTORS = [
     role: DOCTOR.title,
     intro: DOCTOR.intro,
     points: DOCTOR.points,
+    positions: DOCTOR.positions,
     story: DOCTOR.story,
     social: DOCTOR.social,
   },
-  ...TEAM,
+  ...TEAM.map((doctor) => ({ ...doctor, positions: [] as Position[] })),
 ];
 
 export const doctorHref = (slug: string) => `/doctors/${slug}`;

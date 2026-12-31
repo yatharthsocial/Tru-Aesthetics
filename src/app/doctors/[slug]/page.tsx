@@ -80,7 +80,7 @@ export default async function DoctorPage({
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center font-display text-8xl text-brand-deep/60"
+                      className="absolute inset-0 flex items-center justify-center font-display text-8xl text-brand-deep opacity-60"
                     >
                       {initials(doctor.name)}
                     </span>
@@ -145,7 +145,43 @@ export default async function DoctorPage({
                 </article>
               )}
 
-              <div className={doctor.story.length > 0 ? "mt-12" : ""}>
+              {doctor.positions.length > 0 && (
+                <div className={doctor.story.length > 0 ? "mt-12" : ""}>
+                  <h2 className="text-sm font-medium tracking-[0.2em] text-foreground uppercase">
+                    Leadership & positions
+                  </h2>
+                  <ul className="mt-6 divide-y divide-foreground/10 rounded-3xl bg-pill/90 px-5 shadow-[0_10px_30px_rgba(45,70,75,0.12)] sm:px-7">
+                    {doctor.positions.map(({ title, place, period }) => (
+                      <li
+                        key={`${title}-${place}`}
+                        className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                      >
+                        <div>
+                          <p className="text-lg font-medium text-foreground">
+                            {title}
+                          </p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                            {place}
+                          </p>
+                        </div>
+                        {period && (
+                          <p className="shrink-0 text-sm font-medium text-brand-deep">
+                            {period}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div
+                className={
+                  doctor.story.length > 0 || doctor.positions.length > 0
+                    ? "mt-12"
+                    : ""
+                }
+              >
                 <h2 className="text-sm font-medium tracking-[0.2em] text-foreground uppercase">
                   Meet the rest of the team
                 </h2>

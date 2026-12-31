@@ -1,4 +1,6 @@
-// Clinic details and treatment copy, as supplied by Trú Aesthetics.
+// Clinic details and treatment copy, as supplied by Trú Aesthetics. The body, skin and
+// longevity treatments come from the clinic's brochure, which lists names only: their
+// descriptions are drafts for the clinic to review.
 
 export const CLINIC = {
   name: "Trú Aesthetics",
@@ -26,7 +28,7 @@ export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
 export type Treatment = { name: string; description: string };
 
 export const TREATMENT_GROUPS: {
-  id: "surgical" | "non-surgical";
+  id: "surgical" | "non-surgical" | "longevity";
   label: string;
   intro: string;
   items: Treatment[];
@@ -123,9 +125,9 @@ export const TREATMENT_GROUPS: {
           "Rediscover flawless earlobes with our earlobe repair procedures. Whether repairing tears or closing unwanted piercings, our skilled surgeons restore a natural and aesthetically pleasing look.",
       },
       {
-        name: "Cleft Lip Correction",
+        name: "Cleft Lip and Nose Deformity Correction",
         description:
-          "Transform lives with our cleft lip correction procedures. Our compassionate team is dedicated to providing comprehensive care, restoring facial harmony and function.",
+          "Transform lives with our cleft lip and nose deformity correction procedures. Our compassionate team is dedicated to providing comprehensive care, restoring facial harmony and function.",
       },
       {
         name: "Forehead Reduction",
@@ -136,6 +138,66 @@ export const TREATMENT_GROUPS: {
         name: "Mole Removal",
         description:
           "Achieve a flawless complexion with our mole removal procedures. Our expert surgeons utilise precise techniques to safely and effectively remove unwanted moles, leaving behind smooth and beautiful skin.",
+      },
+      {
+        name: "Arm Reduction and Lift",
+        description:
+          "Refine the shape of your upper arms with our arm reduction and lift procedures. Our surgeons remove excess skin and fat to create a firmer, smoother contour from underarm to elbow.",
+      },
+      {
+        name: "Body Contouring after Weight Loss",
+        description:
+          "Complete your weight loss journey with body contouring planned around you. Our surgeons remove the loose skin that can remain after major weight loss, so your shape better reflects your progress.",
+      },
+      {
+        name: "Body Etching (6 Pack Creation)",
+        description:
+          "Bring out the definition in your midsection with our body etching procedures. Precise liposuction sculpts the fat around the abdominal muscles, giving a more athletic, defined look.",
+      },
+      {
+        name: "Breast Augmentation / Implant",
+        description:
+          "Enhance the size and shape of your breasts with our augmentation procedures. Your surgeon will help you choose the implant size, shape and placement that suit your frame and goals.",
+      },
+      {
+        name: "Breast Reduction and Lift",
+        description:
+          "Find a lighter, more comfortable proportion with our breast reduction and lift procedures. Our surgeons remove excess tissue and reshape the breasts for a firmer, more balanced contour.",
+      },
+      {
+        name: "Buttock Shaping (BBL)",
+        description:
+          "Enhance your curves with our buttock shaping procedures. Fat is taken from areas such as the waist or thighs and used to add shape and volume, with suitability and safety discussed in detail at your consultation.",
+      },
+      {
+        name: "Genital Rejuvenation (Male and Female)",
+        description:
+          "Discuss intimate concerns in complete confidence with our team. We offer genital rejuvenation procedures for men and women, planned privately around your comfort, function and wellbeing.",
+      },
+      {
+        name: "Liposuction and Liposelection",
+        description:
+          "Contour areas that diet and exercise do not easily change with our liposuction and liposelection procedures. Liposelection uses ultrasound energy to loosen fat before it is removed, helping our surgeons sculpt with precision.",
+      },
+      {
+        name: "Male Breast Reduction (Gynaecomastia)",
+        description:
+          "Regain confidence in your chest with our gynaecomastia procedures. Our surgeons remove excess fat and glandular tissue to create a flatter, firmer and more natural chest contour.",
+      },
+      {
+        name: "Mummy Makeover™",
+        description:
+          "Feel like yourself again after pregnancy with a plan made for your body. A Mummy Makeover™ combines procedures such as a tummy tuck, breast surgery and liposuction, chosen with you at your consultation.",
+      },
+      {
+        name: "Thigh Lift",
+        description:
+          "Shape slimmer, more youthful-looking legs with our thigh lift procedures. Our surgeons remove loose skin and fat from the thighs for a smoother, firmer contour.",
+      },
+      {
+        name: "Tummy Tuck",
+        description:
+          "Restore a flatter, firmer abdomen with our tummy tuck procedures. Our surgeons remove excess skin and fat and can tighten muscles separated by pregnancy or weight change.",
       },
     ],
   },
@@ -176,9 +238,9 @@ export const TREATMENT_GROUPS: {
           "Combat hair fall and promote hair regrowth with our growth factor concentrate treatments. Our specialised formulas stimulate hair follicles, addressing the root cause of hair loss and fostering a thicker, healthier head of hair. Experience a transformative solution for restoring your crowning glory.",
       },
       {
-        name: "Acne Scar Treatment",
+        name: "Acne and Acne Scar Treatment",
         description:
-          "Bid farewell to acne scars with our advanced acne scar treatments. Our skilled practitioners utilise a combination of techniques, including laser therapy and dermal fillers, to smooth and minimise the appearance of scars, revealing a flawless complexion. Regain confidence in your skin with our tailored solutions.",
+          "Care for active acne and the scars it leaves with our acne and acne scar treatments. Our skilled practitioners utilise a combination of techniques, including laser therapy and dermal fillers, to help calm breakouts and minimise the appearance of scars, for a smoother complexion. Regain confidence in your skin with our tailored solutions.",
       },
       {
         name: "Double Chin Treatment",
@@ -201,14 +263,52 @@ export const TREATMENT_GROUPS: {
           "Restore the appearance of a full head of hair with our scalp micropigmentation (SMP) procedures. Our skilled practitioners use micro-needles to deposit pigments on the scalp, creating the illusion of a closely cropped hairstyle. Enjoy a natural-looking solution for hair loss without the need for surgery.",
       },
       {
-        name: "6D Microblading of Eyebrows",
+        name: "Permanent Make-up and 6D Microblading",
         description:
-          "Define and enhance your eyebrows with our 6D microblading procedures. Our skilled technicians use meticulous techniques to create realistic, hair-like strokes, shaping and filling your eyebrows for a beautifully natural and long-lasting result.",
+          "Define and enhance your features with our permanent make-up and 6D eyebrow microblading procedures. Our skilled technicians use meticulous techniques to create realistic, hair-like strokes, shaping and filling your eyebrows for a beautifully natural and long-lasting result.",
       },
       {
         name: "IV Fusion Therapy",
         description:
           "Revitalise your body from the inside out with our IV fusion therapy. Our customised intravenous infusions deliver a potent blend of vitamins, minerals, and antioxidants, providing a boost of energy, enhancing skin radiance, and supporting overall well-being.",
+      },
+      {
+        name: "Laser Treatments",
+        description:
+          "Care for your skin with laser treatments matched to your needs. Our team selects the laser and settings for your skin type and concern, with your comfort in mind throughout.",
+      },
+      {
+        name: "Chemical Peels",
+        description:
+          "Reveal fresher, brighter skin with our chemical peels. A carefully chosen solution lifts away dull surface layers, helping to improve uneven tone, texture and fine lines.",
+      },
+      {
+        name: "Medical Facials",
+        description:
+          "Give your skin a deeper level of care with our medical facials. Each session is tailored to your skin, combining cleansing, exfoliation and targeted products for a healthy, refreshed look.",
+      },
+      {
+        name: "Non-surgical Weight Loss Solutions",
+        description:
+          "Work towards a healthier weight without surgery, with guidance from our team. We assess your health, lifestyle and goals, then recommend a plan that suits you.",
+      },
+    ],
+  },
+  {
+    id: "longevity",
+    label: "Longevity",
+    intro:
+      "Our longevity services focus on your health and vitality as you age, with every plan starting from a personal consultation.",
+    items: [
+      {
+        name: "Ageless Forever™",
+        description:
+          "Look after how you feel as well as how you look with our Ageless Forever™ programme. It begins with a consultation about your health, lifestyle and goals, which shapes a plan made for you.",
+      },
+      {
+        name: "HRT for Men",
+        description:
+          "Support your mental, physical and sexual health with hormone replacement therapy for men. Treatment is considered only after a medical assessment and suitable tests, and is monitored by your doctor.",
       },
     ],
   },

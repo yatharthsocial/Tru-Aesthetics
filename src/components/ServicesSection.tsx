@@ -188,10 +188,10 @@ function DesktopServices() {
                         {pad(index + 1)}
                       </span>
                       <span
-                        className={`flex-1 font-display text-3xl leading-tight tracking-[0.06em] transition-colors xl:text-4xl duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`flex-1 font-display text-3xl leading-tight tracking-[0.06em] transition-[color,opacity] xl:text-4xl duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? "text-brand-deep"
-                            : "text-foreground/60 group-hover:text-foreground"
+                            : "text-foreground opacity-60 group-hover:opacity-100"
                         }`}
                       >
                         {name}

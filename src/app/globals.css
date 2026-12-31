@@ -140,10 +140,12 @@ html.lenis body {
   }
 }
 
-/* The display face (Italiana) has a single, thin weight. For short credentials that need
-   to stand out, a fine outline in the text's own colour gives it more weight. */
-.display-weighted {
-  -webkit-text-stroke: 0.025em currentColor;
+/* The display face (Italiana) has a single, thin weight, so all display text gets a fine
+   outline in its own colour to thicken it. The outline takes no space, so line breaks are
+   unaffected. Fade this text with `opacity-*`, not a see-through colour (`text-brand/70`),
+   or the outline shows where it overlaps the letters. */
+.font-display {
+  -webkit-text-stroke: 0.035em currentColor;
   paint-order: stroke fill;
 }
 
