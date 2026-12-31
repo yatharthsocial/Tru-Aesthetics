@@ -49,6 +49,11 @@ const SLIDES: Slide[] = [
   {
     ...TEAM[1],
     points: undefined,
+    badge: { value: "20+", label: "Years of surgical experience" },
+  },
+  {
+    ...TEAM[2],
+    points: undefined,
     badge: { value: "MS · ENT", label: "Otorhinolaryngologist" },
   },
 ];

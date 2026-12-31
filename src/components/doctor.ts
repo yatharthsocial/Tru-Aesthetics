@@ -90,6 +90,32 @@ export const TEAM = [
     ] as SocialLink[],
   },
   {
+    // Details from https://drjamesdsilva.com/about
+    slug: "dr-james-dsilva",
+    name: "Dr. James D'Silva",
+    degrees: "M.S. · M.Ch. · DNB (Plastic Surgery)",
+    role: "Plastic & Cosmetic Surgeon",
+    intro:
+      "Dr. James D'Silva is a senior plastic, reconstructive and aesthetic surgeon with over 20 years of surgical experience. He completed his M.S. and M.Ch. at Grant Medical College and Sir J.J. Group of Hospitals, Mumbai, followed by a fellowship in reconstructive micro-surgery at Ganga Hospital, Coimbatore. In practice dedicated to cosmetic surgery since 2005, he has a special interest in endoscopic breast augmentation.",
+    credentials: [
+      { value: "Fellowship", label: "Micro-surgery, Coimbatore" },
+      { value: "M.Ch. · DNB", label: "Plastic Surgery" },
+    ],
+    points: [
+      "M.S. (General Surgery) and M.Ch. (Plastic Surgery), Grant Medical College and Sir J.J. Group of Hospitals, Mumbai",
+      "DNB (Plastic Surgery)",
+      "Fellowship in Reconstructive Micro-surgery, Ganga Hospital, Coimbatore",
+      "Dedicated cosmetic surgery practice since 2005",
+      "Chief Editor of “Cosmetic Surgery & Medicine”, a six-volume clinical reference manual",
+    ],
+    story: [] as string[],
+    social: [
+      { network: "facebook", url: "https://www.facebook.com/drjamesdsilva" },
+      { network: "instagram", url: "https://www.instagram.com/drjamesdsilva" },
+      { network: "website", url: "https://drjamesdsilva.com/about" },
+    ] as SocialLink[],
+  },
+  {
     slug: "dr-sana-aboobaker",
     name: "Dr. Sana Aboobaker",
     degrees: "MBBS · MS (ENT)",
